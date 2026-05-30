@@ -1,0 +1,14 @@
+{
+  "name": "eecommerce-root",
+  "version": "1.0.0",
+  "description": "Root workspace for full-stack eCommerce application",
+  "scripts": {
+    "install-all": "npm install --prefix backend && npm install --prefix shopease",
+    "backend": "npm run dev --prefix backend",
+    "frontend": "npm run dev --prefix shopease",
+    "dev": "concurrently \"npm run dev --prefix backend\" \"npm run dev --prefix shopease\""
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}

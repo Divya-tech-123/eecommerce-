@@ -1,0 +1,19 @@
+# Node.js / npm
+node_modules/
+package-lock.json
+npm-debug.log
+
+# Vite / front‑end build artefacts
+dist/
+.vite/
+*.local
+
+# Environment files
+.env
+.env.*   # any other env files
+
+# OS / editor artefacts
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
