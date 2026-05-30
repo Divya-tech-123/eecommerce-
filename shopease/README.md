@@ -1,4 +1,4 @@
-# ShopEase – Meesho-style E-Commerce Frontend
+# ShopEase – Meesho-style E-Commerce 
 
 A complete, professional Indian e-commerce frontend built with **React + Vite**.
 

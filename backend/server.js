@@ -23,12 +23,7 @@ if (!fs.existsSync('uploads')) {
   fs.mkdirSync('uploads', { recursive: true });
 }
 app.use('/uploads', express.static('uploads'));
-// Serve built front‑end assets
-app.use(express.static(path.join(__dirname, '..', 'shopease', 'dist')));
-// SPA fallback – serve index.html for any non‑API route
-app.get('*', (req, res) => {
-  res.sendFile(path.join(__dirname, '..', 'shopease', 'dist', 'index.html'));
-});
+
 
 // Database Connection & Auto-Seeding
 const MONGODB_URI = process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/eecommerce';
@@ -160,7 +155,13 @@ app.use('/api/cart', cartRoutes);
 app.get('/', (req, res) => {
   res.send('API is running successfully!');
 });
-// Note: the SPA fallback is already defined earlier; this keeps the base API route intact
+
+// Serve built front‑end assets in production
+app.use(express.static(path.join(__dirname, '..', 'shopease', 'dist')));
+// SPA fallback – serve index.html for any non‑API route (e.g. client router)
+app.get('*', (req, res) => {
+  res.sendFile(path.join(__dirname, '..', 'shopease', 'dist', 'index.html'));
+});
 
 // Error handling middleware
 app.use((err, req, res, next) => {

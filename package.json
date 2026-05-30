@@ -6,7 +6,8 @@
     "install-all": "npm install --prefix backend && npm install --prefix shopease",
     "backend": "npm run dev --prefix backend",
     "frontend": "npm run dev --prefix shopease",
-    "dev": "concurrently \"npm run dev --prefix backend\" \"npm run dev --prefix shopease\""
+    "dev": "concurrently \"npm run dev --prefix backend\" \"npm run dev --prefix shopease\"",
+    "vercel-build": "npm run build --prefix shopease"
   },
   "devDependencies": {
     "concurrently": "^8.2.2"

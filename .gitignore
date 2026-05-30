@@ -11,6 +11,7 @@ dist/
 # Environment files
 .env
 .env.*   # any other env files
+!.env.example
 
 # OS / editor artefacts
 .DS_Store
